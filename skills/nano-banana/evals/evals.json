@@ -1,7 +1,7 @@
 {
   "skill": "nano-banana",
   "description": "Trigger accuracy evaluation for the nano-banana skill. Each entry is a user prompt that should or should not trigger this skill. Used with the skill-creator eval framework.",
-  "version": "1.2",
+  "version": "1.4",
   "should_trigger": [
     {
       "query": "Generate me an infographic about renewable energy with bar charts.",
@@ -41,7 +41,7 @@
     },
     {
       "query": "My generated image has misspelled text. How do I fix this?",
-      "why": "Troubleshooting - covered in Common Issues table (switch to NB 2.1 or Pro, add 'all text ultra-sharp')."
+      "why": "Troubleshooting - covered in Common Issues table (switch to Nano Banana 3 or Pro, add 'all text ultra-sharp', or layered SVG for editable text)."
     },
     {
       "query": "Restore this old damaged photo of my grandparents.",
@@ -53,11 +53,11 @@
     },
     {
       "query": "Make a thumbnail for this YouTube video: https://www.youtube.com/watch?v=abc123",
-      "why": "Video-to-image, available on gemini-nano-banana-2.1, gemini-3.1-flash-image and gemini-3.1-flash-lite-image, not on Pro. Documented capability."
+      "why": "Video-to-image, available on gemini-nano-banana-3, gemini-nano-banana-2.1, gemini-3.1-flash-image and gemini-3.1-flash-lite-image, not on Pro. Documented capability."
     },
     {
       "query": "Which Nano Banana model should I use for generating 500 card images cheaply?",
-      "why": "Model selection / cost question - the skill carries the five-model lineup and per-image pricing, including the 1K tie between 2.1 and Lite."
+      "why": "Model selection / cost question - the skill carries the six-model lineup and per-image pricing, including the 1K tie between Nano Banana 3, 2.1 and Lite."
     },
     {
       "query": "My Gemini image call returns 404 for gemini-3.1-flash-image-preview, what changed?",
@@ -69,11 +69,39 @@
     },
     {
       "query": "We still call gemini-3.1-flash-image in production, do we have to move?",
-      "why": "Deprecated 2026-10-06 with no shutdown date, replacement gemini-nano-banana-2.1. Skill lists what changes on migration, including the loss of 0.5K and the higher input price."
+      "why": "Deprecated 2026-10-06 with no shutdown date, replacement gemini-nano-banana-3. Skill lists what changes on migration, including the loss of 0.5K and the higher input price."
     },
     {
       "query": "Can Gemini generate an 8:1 website banner at 4K?",
-      "why": "Extreme ratio on Nano Banana 2.1 at 1K, 2K and 4K, not on Pro."
+      "why": "Extreme ratio on Nano Banana 3 (up to 8K) and 2.1 (up to 4K), not on Pro."
+    },
+    {
+      "query": "Make a transparent PNG sticker of a cartoon owl in a hard hat.",
+      "why": "Native alpha transparency - Nano Banana 3 only."
+    },
+    {
+      "query": "Split this poster into separate layers: background, the illustration and the title.",
+      "why": "Layer decomposition - Nano Banana 3."
+    },
+    {
+      "query": "Generate an SVG infographic where I can still edit the text afterwards.",
+      "why": "Layered SVG with live <text> - Nano Banana 3."
+    },
+    {
+      "query": "Wytnij te pięć postaci z arkusza na przezroczyste tło, każdą osobno.",
+      "why": "Object segmentation in Polish - multiple cutouts in one call."
+    },
+    {
+      "query": "Upscale this 1K image to 4K without changing the composition, via the Gemini API.",
+      "why": "Direct upscaling - task upscale."
+    },
+    {
+      "query": "Can Gemini give me a depth map of this room photo for a parallax effect?",
+      "why": "Promptable dense visual perception - metric depth."
+    },
+    {
+      "query": "Should I migrate from gemini-nano-banana-2.1 to gemini-nano-banana-3?",
+      "why": "Model choice and migration."
     }
   ],
   "should_not_trigger": [
@@ -91,7 +119,7 @@
     },
     {
       "query": "Design a logo for me in Figma and export it as SVG.",
-      "why": "Vector/manual tool work - Nano Banana outputs raster only."
+      "why": "Manual design work in Figma - the user wants a tool tutorial, not an AI-generated image (Nano Banana 3 can output SVG, but that is not what is asked)."
     },
     {
       "query": "How do I install Photoshop on macOS?",
@@ -104,6 +132,10 @@
     {
       "query": "Make a PowerPoint presentation about quarterly sales.",
       "why": "Presentation/slides task - not image generation. Even if slides contain images, the deliverable is .pptx."
+    },
+    {
+      "query": "Convert this PNG logo to SVG with potrace.",
+      "why": "Raster-to-vector tooling, no image generation model involved."
     }
   ],
   "edge_cases": [

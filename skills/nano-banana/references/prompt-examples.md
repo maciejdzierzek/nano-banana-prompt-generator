@@ -1,7 +1,24 @@
-# Nano Banana - Prompt Examples by Category (Updated 2026-11)
+# Nano Banana - Prompt Examples by Category (Updated 2026-12)
 
 Ready-to-use prompts organized by use case. Customize bracketed elements for your needs.
-Works with Nano Banana 2.1 (`gemini-nano-banana-2.1`) as the default model.
+Works with Nano Banana 3 (`gemini-nano-banana-3`) as the default model; everything outside the "Nano Banana 3 only" section also works on Nano Banana 2.1.
+
+## Contents
+
+- [Product Photography](#product-photography)
+- [Portraits & Headshots](#portraits--headshots)
+- [YouTube Thumbnails](#youtube-thumbnails)
+- [Infographics](#infographics)
+- [Photo Editing](#photo-editing)
+- [Thumbnail Enhancement](#thumbnail-enhancement)
+- [Brand Asset Generation](#brand-asset-generation)
+- [Storyboard/Sequential (Multi-Character, Nano Banana 3)](#storyboardsequential-multi-character-nano-banana-3)
+- [Diagrams & Educational](#diagrams--educational)
+- [Reference Image Compositions (Role Assignment)](#reference-image-compositions-role-assignment)
+- [In-Image Translation (New in 2026)](#in-image-translation-new-in-2026)
+- [Wide Banners (Nano Banana 3 and 2.1 among current models)](#wide-banners-nano-banana-3-and-21-among-current-models)
+- [Viral/Meme Formats](#viralmeme-formats)
+- [Nano Banana 3 only - production assets](#nano-banana-3-only---production-assets)
 
 ## Product Photography
 
@@ -201,7 +218,7 @@ Professional design touch, cohesive collection.
 Generate images one at a time.
 ```
 
-## Storyboard/Sequential (Multi-Character, Nano Banana 2.1)
+## Storyboard/Sequential (Multi-Character, Nano Banana 3)
 
 ### Single-character story arc:
 ```
@@ -213,7 +230,7 @@ Each image in 16:9 landscape format.
 Generate one image at a time, maintaining character consistency throughout.
 ```
 
-### Multi-character scene (up to 4 characters on Nano Banana 2.1, 5 on Pro):
+### Multi-character scene (up to 4 characters on Nano Banana 3 and 2.1, 5 on Pro):
 ```
 Scene featuring:
 - CHARACTER A: [detailed description - age, hair color, clothing]
@@ -295,9 +312,9 @@ Keep everything else unchanged: layout, colors, all other text, imagery.
 Match font style as closely as possible.
 ```
 
-## Wide Banners (Nano Banana 2.1 only among current models)
+## Wide Banners (Nano Banana 3 and 2.1 among current models)
 
-Set `aspect_ratio` to `4:1`, `8:1`, `1:4` or `1:8` in `response_format`. At 1K an `8:1` banner is 3072x384.
+Set `aspect_ratio` to `4:1`, `8:1`, `1:4` or `1:8` in `response_format`. At 1K an `8:1` banner is 2816x352 on Nano Banana 3 (3072x384 on 2.1).
 
 ```
 Website header banner for [BRAND], a single continuous panoramic scene of [SCENE].
@@ -324,3 +341,115 @@ Dynamic portrait of [SUBJECT] in [STYLE] fashion.
 Issue number, date, barcode, and price in corner.
 Magazine on white shelf against wall.
 ```
+
+---
+
+## Nano Banana 3 only - production assets
+
+These need `gemini-nano-banana-3`, the `v1beta` API and the parameter named under each heading. Parameters and limits: `nano-banana-3.md`. Prompts marked *tested* ran on 2026-12-10.
+
+### Transparent character for compositing (`background: "transparent"`) - tested
+
+```
+Studio portrait of [PERSON: age, hair with texture, clothing], waist-up, three-quarter view,
+soft key light from upper-left. Isolated subject, crisp hair edges, zero outer glow, zero drop shadow.
+```
+
+No background words at all. Curly hair with flyaway strands came out clean.
+
+### Sticker or game icon (`background: "transparent"`)
+
+```
+A [OBJECT] game icon in [STYLE], crisp silhouette edges, zero white outline, zero outer glow,
+and zero drop shadow. Palette: [HEX], [HEX], [HEX].
+```
+
+### Split an existing image into layers (no special parameter; `mime_type: "image/png"`, `thinking_level: "high"`) - tested
+
+```
+Decompose this image into [N] separate full-canvas registered layers, keeping every element at its
+EXACT original pixel coordinates and scale (do not re-center, enlarge, or crop any layer):
+(1) the clean, fully inpainted [BACKGROUND DESCRIPTION] with all [REMOVED ELEMENTS] removed,
+(2) the [ELEMENT A] isolated at its exact original position and size on a transparent background,
+(3) the [ELEMENT B] isolated at its exact original position and size on a transparent background, and
+(4) the [TEXT / SMALL DETAILS] isolated at their exact original position on a transparent background.
+```
+
+Tested on a kitchen photo: empty room, tall units, base units, wall sockets - recomposed with zero offset. Layer (1) is also the cheapest way to get "the same room, empty".
+
+### Generate a new scene directly as parallax layers
+
+```
+Generate a [RATIO] [STYLE] scene of [SCENE] directly as 3 separate full-canvas registered layers
+aligned to the exact same horizon and scale: (1) [FAR BACKGROUND] as an opaque background,
+(2) [MIDGROUND ELEMENTS] isolated on a transparent background, and (3) [FOREGROUND ELEMENTS]
+along the bottom edge on a transparent background.
+```
+
+### Cut several figures out of one sheet (`background: "transparent"`, `thinking_level: "high"`) - tested
+
+```
+Extract [N] separate centered transparent RGBA cutouts from this image, returning one image per
+figure in order from left to right: (1) [FIGURE 1], (2) [FIGURE 2], ... Keep [WHAT MUST SURVIVE,
+e.g. the white line art and the solid black fill inside each figure]; only the empty area around
+the figures becomes transparent.
+```
+
+### Cut out one object among look-alikes (two input images: clean original, copy with a red box)
+
+```
+Image 1 is the clean original photo. Image 2 draws a red box around the target object. Extract only
+the object marked inside the red box from Image 1 onto a clean transparent background with zero red outline.
+```
+
+### Poster or infographic with editable text (`task: "svg_layering"`) - tested
+
+```
+A clean flat-design [FORMAT] for [PURPOSE]. Title at the top in bold sans-serif: '[TITLE]'.
+Subtitle below: '[SUBTITLE]'. Center: [GRAPHIC] in [HEX], [HEX], [HEX]. Bottom label: '[LABEL]'.
+[BACKGROUND HEX] background, [TEXT COLOUR] text.
+```
+
+Every quoted string comes back as a `<text>` element. Polish diacritics rendered correctly. Fonts are referenced by name only.
+
+### Character ready to rig (`task: "svg_layering"`) - tested
+
+```
+A [CHARACTER] for an animation rig, full body, front view, standing. Flat vector style with 2-3 tones
+per part, closed shapes, clearly separated parts: [PART], [PART], [PART], ... Palette: [HEX] [ROLE], ...
+```
+
+The listed parts become named `<g>` groups (`eye-left`, `wing-right`...), flat and in drawing order.
+
+### Masked fix (`base_image` + `mask`)
+
+```
+Replace the [OBJECT] inside the masked area with [NEW OBJECT, material, finish], matching the
+[LIGHTING DESCRIPTION].
+```
+
+Describe what fills the white area. Prompts that ask one object to grow over another did not work in our test.
+
+### Depth map for parallax or 2.5D (no special parameter; `mime_type: "image/png"`, `thinking_level: "high"`) - tested
+
+```
+Produce a metric depth map of this image using a continuous rainbow gradient: black at 0m, dark red at
+0.38m, red at 0.80m, orange at 1.28m, yellow at 1.83m, yellow-green at 2.47m, green at 3.23m, aquamarine
+at 4.14m, cyan at 5.28m, sky blue at 6.73m, blue at 8.71m, violet at 11.6m, magenta at 16.5m, pink at
+27.4m, pale pink at 50m, and white at infinity. Blend depth smoothly without original colors, textures,
+or shadows. For transparent surfaces like glass, ignore them and predict the depth of the scene behind them.
+```
+
+Google's template, verbatim. Decode with nearest-neighbour resizing only (decoder in the Cookbook notebook `Promptable_visual_perception.ipynb`).
+
+### Layout-precise photograph
+
+```
+16:9 widescreen [SHOT TYPE] photograph captured on a [LENS] at [APERTURE] in [LIGHT], showing [SUBJECT].
+Follow this exact spatial layout: [ELEMENT A] anchored across x=[..]-[..]%, y=[..]-[..]%; [ELEMENT B]
+across x=[..]-[..]%, y=[..]-[..]%; [SURFACE] (y=[..]-100%). [LIGHT SOURCE] from [DIRECTION] at
+[CLOCK POSITION] casts shadows toward [AREA]. [MATERIAL DETAILS]. Zero text, full-bleed, no borders.
+```
+
+The pattern of every showcase prompt on Google DeepMind's Nano Banana 3 page.
+

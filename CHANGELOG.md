@@ -4,6 +4,28 @@ All notable changes to the Nano Banana Prompt Generator skill and plugin are doc
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.4.0] - 2026-12-10
+
+### Added
+
+- **Nano Banana 3** (`gemini-nano-banana-3`, GA 2026-12-08) as the default model. Same price as Nano Banana 2.1 up to 4K, plus 8K.
+- Prompting and API guidance for the seven Nano Banana 3 capabilities: native transparent PNG, layer decomposition (and generating straight into layers), object cutouts, layered SVG with live `<text>` and named `<g>` groups, hard-mask edits, direct upscaling, and promptable depth / normal / segmentation maps.
+- Results of our own test calls (2026-12-10): Polish diacritics correct in SVG text, SVG groups named after the parts listed in the prompt, clean alpha on curly hair, layers that recompose with zero offset - and the limits we hit (mask edits that leak past a narrow mask, a model that will not grow one object over another).
+- A tested REST call with no SDK, the shape of the response, reading cost from `usage`, rate limits and retry advice.
+- Layout-precise prompting: the coordinate-based style Google uses in its Nano Banana 3 showcase prompts.
+- New reference files: `nano-banana-3.md`, `use-cases.md`, `specs.md`, `troubleshooting.md`, `sources.md`. Every reference file over 100 lines starts with a table of contents.
+
+### Changed
+
+- **`SKILL.md` cut from 720 to about 130 lines**, following Anthropic's skill authoring guidance: it now holds the model choice, the prompting rules and the Nano Banana 3 summary, and points to reference files for the rest. The whole file fits in what Claude Code keeps of a skill after a long conversation is summarized.
+- `gemini-3.1-flash-image` now migrates to Nano Banana 3 (Google's named replacement), not 2.1. Nano Banana 2.1 stays supported, recommended only for PDF input above 1K or for finishing a series made on it.
+- Polish trigger phrases added to the skill description.
+
+### Fixed
+
+- Search grounding is switched on by the `google_search` tool in the request. Earlier versions said a phrase such as "use real, current data" in the prompt triggers it - it does not.
+- The replacement for the shut-down `gemini-3.1-flash-image-preview` is `gemini-nano-banana-3`, per Google's deprecations page.
+
 ## [1.3.0] - 2026-11-06
 
 ### Added

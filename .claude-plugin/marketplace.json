@@ -11,8 +11,8 @@
     {
       "name": "nano-banana-prompt-generator",
       "source": "./",
-      "description": "Write and improve prompts for Nano Banana - Google's Gemini image generation models. Covers Nano Banana 2 (gemini-3.1-flash-image), Nano Banana 2 Lite (gemini-3.1-flash-lite-image), Nano Banana Pro (gemini-3-pro-image) and the deprecated legacy gemini-2.5-flash-image, plus conversational editing, up to 14 reference images, video-to-image, in-image translation, search grounding, YouTube thumbnails and infographics.",
-      "version": "1.3.0",
+      "description": "Write and improve prompts for Nano Banana - Google's Gemini image models - and pick the right one. Covers Nano Banana 3 (gemini-nano-banana-3) with transparent PNGs, layers, cutouts, layered SVG with editable text, mask edits and 8K upscaling, plus Nano Banana 2.1, 2 Lite, Pro and the deprecated models; conversational editing, up to 14 reference images, video-to-image, in-image translation, search grounding, thumbnails and infographics.",
+      "version": "1.4.0",
       "author": {
         "name": "Maciej Dzierżek",
         "url": "https://maciejdzierzek.com"
